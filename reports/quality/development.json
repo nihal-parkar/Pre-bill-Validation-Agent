@@ -1,0 +1,85 @@
+{
+  "environment": "development",
+  "status": "measured",
+  "generated_at": "2026-12-29T11:17:03.372583+00:00",
+  "measured_by": "pytest + coverage.py",
+  "measured_on": "Linux 6.18.44-fc-v5796, Python 3.12.3",
+  "tests": {
+    "total": 933,
+    "passed": 928,
+    "failed": 0,
+    "skipped": 5
+  },
+  "coverage": {
+    "line_percent": 84.34,
+    "branch_percent": 75.68,
+    "critical_modules": {
+      "agents/prebill/rules_engine.py": {
+        "line_percent": 94.76,
+        "branch_percent": 92.31
+      },
+      "agents/prebill/llm_agent.py": {
+        "line_percent": 91.57,
+        "branch_percent": 82.5
+      },
+      "backend/app/auth/dependencies.py": {
+        "line_percent": 95.45,
+        "branch_percent": 90.0
+      },
+      "backend/app/security_checks.py": {
+        "line_percent": 93.62,
+        "branch_percent": 88.89
+      },
+      "backend/app/services/email_provider.py": {
+        "line_percent": 96.15,
+        "branch_percent": 89.29
+      },
+      "backend/app/services/feedback_learning.py": {
+        "line_percent": 92.26,
+        "branch_percent": 84.29
+      },
+      "backend/app/services/repository.py": {
+        "line_percent": 87.79,
+        "branch_percent": 80.15
+      },
+      "integrations/azure_foundry/cost.py": {
+        "line_percent": 100.0,
+        "branch_percent": 100.0
+      }
+    }
+  },
+  "targets": {
+    "line_coverage_percent": 95.0,
+    "branch_coverage_percent": 90.0,
+    "accuracy_percent": 90.0
+  },
+  "meets_targets": {
+    "line": false,
+    "branch": false
+  },
+  "accuracy": {
+    "evaluated_on": "2026-12-29T06:20:18.764480+00:00",
+    "rules_version": "818144cb05d9",
+    "datasets": {
+      "shipped_sample": {
+        "invoices": 410,
+        "accuracy": 0.9902,
+        "precision": 0.9355,
+        "recall": 1.0
+      },
+      "holdout_generated": {
+        "invoices": 410,
+        "accuracy": 0.9927,
+        "precision": 0.9492,
+        "recall": 1.0
+      }
+    },
+    "note": "synthetic labels from the data generator; not independent human labels"
+  },
+  "deployment": {
+    "status": "not_reported",
+    "commit": null,
+    "url": null,
+    "workflow_run": null
+  }
+}

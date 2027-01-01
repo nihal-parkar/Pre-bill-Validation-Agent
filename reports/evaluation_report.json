@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-12-16T05:33:31.703711+00:00",
+  "dataset": "data_improved",
+  "engine": "deterministic rules (Python); no LLM used",
+  "prebill": {
+    "invoices_evaluated": 410,
+    "labelled_defect_instances": 60,
+    "detected_instances": 60,
+    "defect_detection_rate": 1.0,
+    "per_defect": {
+      "duplicate_invoice": {
+        "labelled": 10,
+        "detected": 10
+      },
+      "freight_when_included": {
+        "labelled": 10,
+        "detected": 10
+      },
+      "missing_acceptance": {
+        "labelled": 10,
+        "detected": 10
+      },
+      "price_mismatch": {
+        "labelled": 10,
+        "detected": 10
+      },
+      "quantity_overbilled": {
+        "labelled": 10,
+        "detected": 10
+      },
+      "wrong_payment_terms": {
+        "labelled": 10,
+        "detected": 10
+      }
+    },
+    "clean_invoices": 352,
+    "falsely_flagged_clean_invoices": 4,
+    "false_flag_rate": 0.0114,
+    "variance_accuracy": 1.0,
+    "variance_checked": 20,
+    "decision_counts": {
+      "passed": 348,
+      "held": 35,
+      "flagged": 27
+    },
+    "false_flag_examples": [
+      [
+        "INV-0016",
+        [
+          "quantity_overbilled"
+        ],
+        "held"
+      ],
+      [
+        "INV-0078",
+        [
+          "quantity_overbilled"
+        ],
+        "held"
+      ],
+      [
+        "INV-0146",
+        [
+          "quantity_overbilled"
+        ],
+        "held"
+      ],
+      [
+        "INV-0200",
+        [
+          "quantity_overbilled"
+        ],
+        "held"
+      ]
+    ]
+  },
+  "collections": {
+    "as_of_date": "2026-05-10",
+    "ageing": {
+      "invoices": 35,
+      "days_overdue_correct": 35,
+      "bucket_correct": 35,
+      "amount_correct": 35,
+      "all_fields_correct": 35,
+      "accuracy": 1.0
+    },
+    "dso": {
+      "customers": 15,
+      "correct_within_0_01": 15,
+      "accuracy": 1.0
+    },
+    "reply_classification": {
+      "replies": 25,
+      "category_correct": 25,
+      "accuracy": 1.0,
+      "promise_date_correct": 8,
+      "promise_dates": 8,
+      "promise_date_accuracy": 1.0,
+      "confusion": {
+        "already_paid->already_paid": 5,
+        "dispute->dispute": 6,
+        "promise_to_pay->promise_to_pay": 8,
+        "query->query": 6
+      }
+    }
+  },
+  "cost_per_invoice": {
+    "rules_engine": "0.00 (no model calls)",
+    "llm_path": "not measured: no model credentials were available when this report was generated"
+  },
+  "notes": [
+    "Ground-truth labels are read only by this evaluation script, never by the engines.",
+    "The Pre-Bill ground truth has 60 labelled defect instances; counts are small, so rates are coarse.",
+    "Caution: the rules and reply patterns were written after inspecting this synthetic, template-generated dataset, so 100% here is largely in-sample and is not evidence of accuracy on real invoices or free-text replies.",
+    "Held-out split: ground-truth files contain dev and test splits; this report covers all rows."
+  ]
+}
