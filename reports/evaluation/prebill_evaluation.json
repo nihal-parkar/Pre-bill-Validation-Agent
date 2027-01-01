@@ -1,0 +1,240 @@
+{
+  "evaluated_on": "2026-12-29T06:20:18.764480+00:00",
+  "engine": "deterministic rules (no LLM)",
+  "rules_version": "818144cb05d9",
+  "datasets": {
+    "shipped_sample": {
+      "dataset": "data_improved",
+      "invoices": 410,
+      "labelled_defect_invoices": 58,
+      "overall_defect_detection": {
+        "confusion_matrix": {
+          "tp": 58,
+          "fp": 4,
+          "fn": 0,
+          "tn": 348
+        },
+        "support_positive": 58,
+        "accuracy": 0.9902,
+        "precision": 0.9355,
+        "recall": 1.0,
+        "f1": 0.9667,
+        "false_positive_rate": 0.0114,
+        "false_negative_rate": 0.0
+      },
+      "per_category": {
+        "price_mismatch": {
+          "confusion_matrix": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 400
+          },
+          "support_positive": 10,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "quantity_overbilled": {
+          "confusion_matrix": {
+            "tp": 10,
+            "fp": 5,
+            "fn": 0,
+            "tn": 395
+          },
+          "support_positive": 10,
+          "accuracy": 0.9878,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "false_positive_rate": 0.0125,
+          "false_negative_rate": 0.0
+        },
+        "freight_when_included": {
+          "confusion_matrix": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 400
+          },
+          "support_positive": 10,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "missing_acceptance": {
+          "confusion_matrix": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 400
+          },
+          "support_positive": 10,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "wrong_payment_terms": {
+          "confusion_matrix": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 400
+          },
+          "support_positive": 10,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "duplicate_invoice": {
+          "confusion_matrix": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 400
+          },
+          "support_positive": 10,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    "holdout_generated": {
+      "dataset": "holdout",
+      "invoices": 410,
+      "labelled_defect_invoices": 56,
+      "overall_defect_detection": {
+        "confusion_matrix": {
+          "tp": 56,
+          "fp": 3,
+          "fn": 0,
+          "tn": 351
+        },
+        "support_positive": 56,
+        "accuracy": 0.9927,
+        "precision": 0.9492,
+        "recall": 1.0,
+        "f1": 0.9739,
+        "false_positive_rate": 0.0085,
+        "false_negative_rate": 0.0
+      },
+      "per_category": {
+        "price_mismatch": {
+          "confusion_matrix": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 400
+          },
+          "support_positive": 10,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "quantity_overbilled": {
+          "confusion_matrix": {
+            "tp": 10,
+            "fp": 3,
+            "fn": 0,
+            "tn": 397
+          },
+          "support_positive": 10,
+          "accuracy": 0.9927,
+          "precision": 0.7692,
+          "recall": 1.0,
+          "f1": 0.8695,
+          "false_positive_rate": 0.0075,
+          "false_negative_rate": 0.0
+        },
+        "freight_when_included": {
+          "confusion_matrix": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 400
+          },
+          "support_positive": 10,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "missing_acceptance": {
+          "confusion_matrix": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 400
+          },
+          "support_positive": 10,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "wrong_payment_terms": {
+          "confusion_matrix": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 400
+          },
+          "support_positive": 10,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "duplicate_invoice": {
+          "confusion_matrix": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 400
+          },
+          "support_positive": 10,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      },
+      "seed": 777001,
+      "reproduce": "python scripts/generate_dataset.py --seed 777001 --output-dir <dir>"
+    }
+  },
+  "limits": [
+    "Labels come from the synthetic data generator that injected the defects. They are NOT independent human labels.",
+    "The holdout comes from the same generator with another seed, so it checks overfitting to the shipped examples, not real-world accuracy.",
+    "Only the 6 labelled defect types are measured; other rule codes have no labels in this dataset.",
+    "LLM, dispute-classification, collections and RAG-grounding accuracy need live model calls or separate labelled data and are NOT measured here.",
+    "quantity_overbilled precision is lowered because the rule checks CUMULATIVE quantity on a PO line, so it also flags the later invoice that pushes a line over its PO quantity, while the label marks only the invoice where the generator injected the excess (verified for INV-0016 vs INV-0015). Whether that extra flag is right is a business-rule question, not a measured error."
+  ]
+}

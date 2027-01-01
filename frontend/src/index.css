@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-canvas text-ink font-sans antialiased; font-feature-settings: 'tnum' 1, 'cv11' 1; }
+  :focus-visible { outline: 2px solid #2F6FE4; outline-offset: 2px; }
+  h1 { @apply text-[22px] font-semibold tracking-tight; }
+  h2 { @apply text-[15px] font-semibold; }
+}
+@layer components {
+  .num { font-variant-numeric: tabular-nums; }
+  .th { @apply px-3 py-2.5 text-left text-xs font-medium text-ink-soft bg-slate-50 whitespace-nowrap; }
+  .td { @apply px-3 py-2.5 text-sm text-ink align-middle; }
+  .field { @apply h-9 rounded-md border border-slate-300 bg-white px-3 text-sm text-ink placeholder:text-ink-mute focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media print {
+  aside, header, .no-print { display: none !important; }
+  body { background: white; }
+  main { padding: 0 !important; overflow: visible !important; }
+  .print-card { break-inside: avoid; box-shadow: none !important; }
+}
+@keyframes sk { 0% { background-position: 100% 0 } 100% { background-position: -100% 0 } }
+.skeleton { background: linear-gradient(90deg,#eef1f6 25%,#f7f9fc 50%,#eef1f6 75%); background-size: 200% 100%; animation: sk 1.4s linear infinite; }

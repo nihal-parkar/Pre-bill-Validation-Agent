@@ -1,0 +1,136 @@
+{
+  "generated_at": "2026-12-29T06:17:04.422293+00:00",
+  "deployments": [
+    "gpt-4.1-nano",
+    "gpt-6-luna"
+  ],
+  "pricing": {
+    "gpt-4.1-nano": {
+      "deployment": "gpt-4.1-nano",
+      "model": "gpt-4.1-nano",
+      "provider": "azure_openai",
+      "input_per_million": 0.1,
+      "output_per_million": 0.4,
+      "cached_input_per_million": null,
+      "source": "https://azure.microsoft.com/pricing/details/azure-openai/ (via web search)",
+      "verified_on": "2026-12-29"
+    },
+    "gpt-6-luna": {
+      "deployment": "gpt-6-luna",
+      "model": "gpt-6-luna",
+      "provider": "azure_openai",
+      "input_per_million": 0.1,
+      "output_per_million": 0.5,
+      "cached_input_per_million": null,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna (via web search)",
+      "verified_on": "2026-12-29"
+    }
+  },
+  "prompt_size_benchmark": {
+    "kind": "ESTIMATE (characters/4 and assumed output); not measured usage",
+    "cases": [
+      {
+        "case": "prebill_simple",
+        "estimated_input_tokens": 1192,
+        "static_prefix_tokens_estimate": 823,
+        "assumed_output_tokens": 400,
+        "static_prefix_share": 0.69,
+        "prefix_meets_azure_1024_token_cache_minimum": false,
+        "cost_by_deployment": {
+          "gpt-4.1-nano": {
+            "estimated_cost_usd": 0.0002792,
+            "estimated_cost_inr": 0.026524000000000002
+          },
+          "gpt-6-luna": {
+            "estimated_cost_usd": 0.0003192,
+            "estimated_cost_inr": 0.030324
+          }
+        }
+      },
+      {
+        "case": "prebill_complex",
+        "estimated_input_tokens": 1680,
+        "static_prefix_tokens_estimate": 823,
+        "assumed_output_tokens": 900,
+        "static_prefix_share": 0.49,
+        "prefix_meets_azure_1024_token_cache_minimum": false,
+        "cost_by_deployment": {
+          "gpt-4.1-nano": {
+            "estimated_cost_usd": 0.000528,
+            "estimated_cost_inr": 0.05016
+          },
+          "gpt-6-luna": {
+            "estimated_cost_usd": 0.0006180000000000001,
+            "estimated_cost_inr": 0.058710000000000005
+          }
+        }
+      },
+      {
+        "case": "discrepancy_analysis",
+        "estimated_input_tokens": 1487,
+        "static_prefix_tokens_estimate": 823,
+        "assumed_output_tokens": 900,
+        "static_prefix_share": 0.553,
+        "prefix_meets_azure_1024_token_cache_minimum": false,
+        "cost_by_deployment": {
+          "gpt-4.1-nano": {
+            "estimated_cost_usd": 0.0005087000000000001,
+            "estimated_cost_inr": 0.04832650000000001
+          },
+          "gpt-6-luna": {
+            "estimated_cost_usd": 0.0005987,
+            "estimated_cost_inr": 0.056876499999999997
+          }
+        }
+      },
+      {
+        "case": "collections_draft",
+        "estimated_input_tokens": 256,
+        "static_prefix_tokens_estimate": 130,
+        "assumed_output_tokens": 350,
+        "static_prefix_share": 0.508,
+        "prefix_meets_azure_1024_token_cache_minimum": false,
+        "cost_by_deployment": {
+          "gpt-4.1-nano": {
+            "estimated_cost_usd": 0.00016560000000000001,
+            "estimated_cost_inr": 0.015732000000000003
+          },
+          "gpt-6-luna": {
+            "estimated_cost_usd": 0.0002006,
+            "estimated_cost_inr": 0.019057
+          }
+        }
+      },
+      {
+        "case": "reply_classification",
+        "estimated_input_tokens": 288,
+        "static_prefix_tokens_estimate": 189,
+        "assumed_output_tokens": 120,
+        "static_prefix_share": 0.656,
+        "prefix_meets_azure_1024_token_cache_minimum": false,
+        "cost_by_deployment": {
+          "gpt-4.1-nano": {
+            "estimated_cost_usd": 7.68e-05,
+            "estimated_cost_inr": 0.0072959999999999995
+          },
+          "gpt-6-luna": {
+            "estimated_cost_usd": 8.88e-05,
+            "estimated_cost_inr": 0.008436
+          }
+        }
+      }
+    ],
+    "not_benchmarked": [
+      {
+        "case": "document_extraction",
+        "reason": "Azure Document Intelligence is billed per page, not per LLM token; it makes no LLM call"
+      },
+      {
+        "case": "rag_retrieval",
+        "reason": "evidence/guardrail retrieval makes no LLM call; retrieved text only adds to the prebill prompt sizes above"
+      }
+    ]
+  },
+  "prompt_caching": "NOT MEASURED. Cache savings need real usage from a deployment that supports prompt caching (cached_tokens in the provider response) and a verified cached-input price. Neither is in this repository, so no saving is claimed. Run live calls with LLM_USAGE_LOG_PATH set, then pass --usage-log.",
+  "measured_usage": "No usage log supplied: nothing measured."
+}

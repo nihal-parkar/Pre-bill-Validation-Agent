@@ -1,0 +1,21 @@
+{
+  "invoices_sampled": 60,
+  "cleared_by_rules_without_any_model_call": 55,
+  "needs_model_review": 5,
+  "estimated": true,
+  "chars_per_token": 4,
+  "scenarios": {
+    "0_historical_cases": {
+      "mean_input_tokens": 536.5,
+      "added_vs_no_history": 0
+    },
+    "1_historical_cases": {
+      "mean_input_tokens": 610.5,
+      "added_vs_no_history": 74
+    },
+    "3_historical_cases": {
+      "mean_input_tokens": 742.5,
+      "added_vs_no_history": 206
+    }
+  }
+}
