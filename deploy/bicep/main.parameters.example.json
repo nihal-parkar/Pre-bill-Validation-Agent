@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "acrName": { "value": "YOUR_ACR_NAME" },
+    "keyVaultName": { "value": "YOUR_KEY_VAULT_NAME" },
+    "apiImageTag": { "value": "YOUR_GIT_COMMIT_SHA" },
+    "webImageTag": { "value": "YOUR_GIT_COMMIT_SHA" },
+    "sqlServerFqdn": { "value": "YOUR_SQL_SERVER.database.windows.net" },
+    "sqlDatabaseName": { "value": "YOUR_DATABASE_NAME" },
+    "entraTenantId": { "value": "YOUR_ENTRA_TENANT_ID" },
+    "entraApiClientId": { "value": "YOUR_ENTRA_API_CLIENT_ID" },
+    "emailProvider": { "value": "simulated" }
+  }
+}

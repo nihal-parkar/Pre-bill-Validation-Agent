@@ -1,0 +1,86 @@
+name: Deploy to Azure Container Apps
+
+# Production deploys happen ONLY from main, only after CI passes, and only after a person approves
+# the 'production' environment (set required reviewers in GitHub: Settings > Environments > production).
+# Azure sign-in uses OIDC (no stored Azure password or secret). Non-secret IDs live in repository variables.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: Build, publish, migrate, deploy, health-check
+    needs: ci
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: production
+    permissions:
+      contents: read
+      id-token: write # lets GitHub request a short-lived Azure token (OIDC)
+    env:
+      IMAGE_TAG: ${{ github.sha }}
+      ACR_NAME: ${{ vars.ACR_NAME }}
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      NAME_PREFIX: ${{ vars.NAME_PREFIX }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sign in to Azure (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Build and publish images to Azure Container Registry
+        run: |
+          az acr login --name "$ACR_NAME"
+          docker build -f deploy/Dockerfile.backend -t "$ACR_NAME.azurecr.io/billguard-api:$IMAGE_TAG" .
+          docker build -f deploy/Dockerfile.frontend \
+            --build-arg VITE_API_BASE_URL="${{ vars.API_PUBLIC_URL }}" \
+            --build-arg VITE_PRODUCT_NAME="${{ vars.PRODUCT_NAME }}" \
+            -t "$ACR_NAME.azurecr.io/billguard-web:$IMAGE_TAG" .
+          docker push "$ACR_NAME.azurecr.io/billguard-api:$IMAGE_TAG"
+          docker push "$ACR_NAME.azurecr.io/billguard-web:$IMAGE_TAG"
+      - name: Deploy infrastructure and apps (Bicep)
+        run: |
+          az deployment group create \
+            --resource-group "$RESOURCE_GROUP" \
+            --template-file deploy/bicep/main.bicep \
+            --parameters acrName="$ACR_NAME" keyVaultName="${{ vars.KEY_VAULT_NAME }}" \
+              apiImageTag="$IMAGE_TAG" webImageTag="$IMAGE_TAG" \
+              namePrefix="$NAME_PREFIX" \
+              sqlServerFqdn="${{ vars.SQL_SERVER_FQDN }}" sqlDatabaseName="${{ vars.SQL_DATABASE_NAME }}" \
+              entraTenantId="${{ vars.ENTRA_TENANT_ID }}" entraApiClientId="${{ vars.ENTRA_API_CLIENT_ID }}" \
+              foundryEndpoint="${{ vars.FOUNDRY_ENDPOINT }}" foundryHighDeployment="${{ vars.FOUNDRY_HIGH_DEPLOYMENT }}" \
+              foundryLowDeployment="${{ vars.FOUNDRY_LOW_DEPLOYMENT }}" \
+              emailProvider=simulated
+      - name: Run database migrations once (manual job, not on every replica)
+        run: |
+          az containerapp job start --name "$NAME_PREFIX-migrate" --resource-group "$RESOURCE_GROUP" -o none
+      - name: Health check (liveness and readiness)
+        run: |
+          FQDN=$(az containerapp show --name "$NAME_PREFIX-api" --resource-group "$RESOURCE_GROUP" --query properties.configuration.ingress.fqdn -o tsv)
+          for i in $(seq 1 20); do
+            if curl -fsS "https://$FQDN/api/health" >/dev/null && curl -fsS "https://$FQDN/api/v1/health/ready" >/dev/null; then
+              echo "Healthy: $FQDN"; exit 0
+            fi
+            sleep 15
+          done
+          echo "Health check failed for $FQDN" >&2; exit 1
+      - name: Report result
+        if: always()
+        run: |
+          echo "### Deployment ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Commit: \`${{ github.sha }}\` | Image tag: \`$IMAGE_TAG\`" >> "$GITHUB_STEP_SUMMARY"

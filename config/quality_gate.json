@@ -1,0 +1,12 @@
+{
+  "_comment": "Floors stop quality from slipping. The 95% line / 90% branch figures are TARGETS (see scripts/quality_report.py); today's measured values are below them, so the floors sit just under what is measured. Raise them as coverage improves; never lower them to make a build pass.",
+  "overall": {"line_percent": 80.0, "branch_percent": 70.0},
+  "critical_modules": {
+    "agents/prebill/rules_engine.py": {"line_percent": 90.0, "branch_percent": 85.0},
+    "backend/app/auth/dependencies.py": {"line_percent": 90.0, "branch_percent": 85.0},
+    "backend/app/security_checks.py": {"line_percent": 90.0, "branch_percent": 85.0},
+    "backend/app/services/email_provider.py": {"line_percent": 90.0, "branch_percent": 85.0},
+    "backend/app/services/feedback_learning.py": {"line_percent": 90.0, "branch_percent": 80.0},
+    "integrations/azure_foundry/cost.py": {"line_percent": 98.0, "branch_percent": 95.0}
+  }
+}

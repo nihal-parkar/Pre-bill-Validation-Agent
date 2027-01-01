@@ -1,0 +1,19 @@
+# Coverage settings. Nothing important is excluded to raise the number: only test code itself,
+# generated/migration SQL (not Python) and package markers are left out.
+[run]
+branch = True
+source =
+    agents
+    backend/app
+    backend/mcp
+    document_intelligence
+    integrations
+    mcp
+omit =
+    */tests/*
+    */test_*.py
+    */__init__.py
+
+[report]
+show_missing = False
+skip_empty = True

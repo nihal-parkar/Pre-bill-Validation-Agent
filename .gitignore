@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+data/runtime/
+data_improved/runtime/
+node_modules/
+frontend/dist/
+.pytest_cache/
+*.db
+*.sqlite3
+reports/prebill_evaluation.json
+
+# generated while measuring quality (the final JSON reports are kept)
+reports/quality/_junit.xml
+reports/quality/_coverage.json
+.coverage
+
+# generated learning datasets (may contain business data)
+output/learning/
